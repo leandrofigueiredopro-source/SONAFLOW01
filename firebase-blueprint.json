@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and subscription status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user", "company_admin"] },
+        "companyId": { "type": "string" },
+        "subscriptionStatus": { "type": "string", "enum": ["Neural Free", "Neural Pro", "Neural Premium", "Neural Team"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "email", "name", "role", "subscriptionStatus", "createdAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Company details for B2B insights",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "revenue": { "type": "number" },
+        "employeeCount": { "type": "number" },
+        "totalHoursPerYear": { "type": "number" },
+        "averageSalary": { "type": "number" },
+        "adminId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "adminId", "createdAt"]
+    },
+    "AudioSession": {
+      "title": "AudioSession",
+      "description": "Neuroscience-based audio session metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "duration": { "type": "number" },
+        "audioUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "neuroBenefits": { "type": "array", "items": { "type": "string" } },
+        "binauralFreq": { "type": "number" }
+      },
+      "required": ["id", "title", "type", "duration", "audioUrl"]
+    },
+    "CognitiveAssessment": {
+      "title": "CognitiveAssessment",
+      "description": "Monthly cognitive performance assessment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "stressLevel": { "type": "number" },
+        "concentrationLevel": { "type": "number" },
+        "sleepQuality": { "type": "number" },
+        "workload": { "type": "number" },
+        "burnoutRisk": { "type": "number" },
+        "mentalFatigue": { "type": "number" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "timestamp"]
+    },
+    "AnalyticsData": {
+      "title": "AnalyticsData",
+      "description": "User session usage and focus metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "durationWatched": { "type": "number" },
+        "focusScore": { "type": "number" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "sessionId", "timestamp"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message in a chat history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "neuralSignature": {
+          "type": "object",
+          "properties": {
+            "frequency": { "type": "number" },
+            "waveType": { "type": "string" },
+            "intensity": { "type": "number" },
+            "description": { "type": "string" }
+          }
+        },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "role", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "/companies/{companyId}": {
+      "schema": "Company",
+      "description": "Company profiles for B2B"
+    },
+    "/sessions/{sessionId}": {
+      "schema": "AudioSession",
+      "description": "Available audio focus sessions"
+    },
+    "/assessments/{assessmentId}": {
+      "schema": "CognitiveAssessment",
+      "description": "User cognitive assessments"
+    },
+    "/analytics/{analyticsId}": {
+      "schema": "AnalyticsData",
+      "description": "Usage and focus analytics"
+    },
+    "/chats/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "User chat history with the AI"
+    }
+  }
+}
